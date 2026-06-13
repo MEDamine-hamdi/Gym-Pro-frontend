@@ -1,0 +1,27 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Sessions</h1>
+    <button class="btn btn-primary" routerLink="/sessions/new" *ngIf="isAdmin">+ New Session</button>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr>
+        <th>Name</th><th>Type</th><th>Coach</th><th>Room</th><th>Start Time</th><th>Capacity</th><th *ngIf="isAdmin">Actions</th>
+      </tr></thead>
+      <tbody>
+        <tr *ngFor="let s of sessions">
+          <td>{{ s.name }}</td>
+          <td>{{ s.sessionType }}</td>
+          <td>{{ s.coach?.firstName }} {{ s.coach?.lastName }}</td>
+          <td>{{ s.room?.name }}</td>
+          <td>{{ s.startTime | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ s.maxCapacity }}</td>
+          <td *ngIf="isAdmin"><div class="actions">
+            <button class="btn btn-secondary" [routerLink]="['/sessions', s.id, 'edit']">Edit</button>
+            <button class="btn btn-danger" (click)="delete(s.id)">Delete</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+:host {
+  display: flex;
+  min-height: 100vh;
+  left: 0;
+    top: 0;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}

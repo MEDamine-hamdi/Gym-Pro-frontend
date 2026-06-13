@@ -1,0 +1,22 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Client Offers</h1>
+    <button class="btn btn-secondary" routerLink="/clients">Back</button>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr>
+        <th>Offer</th><th>Start</th><th>End</th><th>Paid</th>
+      </tr></thead>
+      <tbody>
+        <tr *ngFor="let o of offers">
+          <td>{{ o.offer?.name }}</td>
+          <td>{{ o.startDate }}</td>
+          <td>{{ o.endDate }}</td>
+          <td><span [class]="o.paid ? 'badge badge-active' : 'badge badge-inactive'">{{ o.paid ? 'Paid' : 'Unpaid' }}</span></td>
+        </tr>
+        <tr *ngIf="offers.length === 0"><td colspan="4" style="color:#6b6b72;text-align:center;padding:32px">No offers assigned yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

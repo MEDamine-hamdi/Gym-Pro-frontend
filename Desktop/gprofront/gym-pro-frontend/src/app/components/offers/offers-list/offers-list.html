@@ -1,0 +1,24 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Offers</h1>
+    <button class="btn btn-primary" routerLink="/offers/new">+ New Offer</button>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Price</th><th>Duration</th><th>Sessions</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let o of offers">
+          <td>{{ o.name }}</td>
+          <td>{{ o.price }} TND</td>
+          <td>{{ o.durationDays }} days</td>
+          <td>{{ o.sessionsIncluded }}</td>
+          <td><span [class]="o.active ? 'badge badge-active' : 'badge badge-inactive'">{{ o.active ? 'Active' : 'Inactive' }}</span></td>
+          <td><div class="actions">
+            <button class="btn btn-secondary" [routerLink]="['/offers', o.id, 'edit']">Edit</button>
+            <button class="btn btn-danger" (click)="delete(o.id)">Delete</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

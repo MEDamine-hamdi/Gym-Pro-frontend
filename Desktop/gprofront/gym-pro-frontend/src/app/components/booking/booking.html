@@ -1,0 +1,33 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Book a Client</h1>
+  </div>
+
+  <div class="card" style="max-width:540px">
+    <div *ngIf="success" class="success-msg">Booking confirmed!</div>
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <div class="form-group">
+      <label>Client</label>
+      <select class="form-control" [(ngModel)]="selectedClient">
+        <option value="">Select client...</option>
+        <option *ngFor="let c of clients" [value]="c.id">{{ c.firstName }} {{ c.lastName }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Session</label>
+      <select class="form-control" [(ngModel)]="selectedSession">
+        <option value="">Select session...</option>
+        <option *ngFor="let s of sessions" [value]="s.id">
+          {{ s.name }} — {{ s.startTime | date:'dd/MM HH:mm' }} (max: {{ s.maxCapacity }})
+        </option>
+      </select>
+    </div>
+
+    <button class="btn btn-primary" (click)="book()"
+      [disabled]="!selectedClient || !selectedSession">
+      Confirm Booking
+    </button>
+  </div>
+</div>

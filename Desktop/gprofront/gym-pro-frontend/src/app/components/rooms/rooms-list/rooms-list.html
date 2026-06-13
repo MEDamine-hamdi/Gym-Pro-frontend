@@ -1,0 +1,21 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Rooms</h1>
+    <button class="btn btn-primary" routerLink="/rooms/new">+ New Room</button>
+  </div>
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr><th>Name</th><th>Capacity</th><th>Equipment</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let r of rooms">
+          <td>{{ r.name }}</td><td>{{ r.capacity }}</td><td>{{ r.equipment }}</td>
+          <td><span [class]="r.active ? 'badge badge-active' : 'badge badge-inactive'">{{ r.active ? 'Active' : 'Inactive' }}</span></td>
+          <td><div class="actions">
+            <button class="btn btn-secondary" [routerLink]="['/rooms', r.id, 'edit']">Edit</button>
+            <button class="btn btn-danger" (click)="delete(r.id)">Delete</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

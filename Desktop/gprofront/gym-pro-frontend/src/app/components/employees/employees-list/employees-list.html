@@ -1,0 +1,32 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Employees</h1>
+    <button class="btn btn-primary" routerLink="/employees/new">+ New Employee</button>
+  </div>
+
+  <div class="filter-row">
+    <button *ngFor="let t of types" class="btn btn-secondary"
+      [class.active-filter]="filter === t" (click)="filter = t">{{ t }}</button>
+  </div>
+
+  <div class="card" style="padding:0;margin-top:16px">
+    <table class="table">
+      <thead><tr>
+        <th>Name</th><th>Type</th><th>Specialty</th><th>Salary</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        <tr *ngFor="let e of filtered()">
+          <td>{{ e.firstName }} {{ e.lastName }}</td>
+          <td>{{ e.employeeType }}</td>
+          <td>{{ e.specialty || '—' }}</td>
+          <td>{{ e.salary | number }} TND</td>
+          <td><span [class]="e.active ? 'badge badge-active' : 'badge badge-inactive'">{{ e.active ? 'Active' : 'Inactive' }}</span></td>
+          <td><div class="actions">
+            <button class="btn btn-secondary" [routerLink]="['/employees', e.id, 'edit']">Edit</button>
+            <button class="btn btn-danger" (click)="delete(e.id)">Delete</button>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

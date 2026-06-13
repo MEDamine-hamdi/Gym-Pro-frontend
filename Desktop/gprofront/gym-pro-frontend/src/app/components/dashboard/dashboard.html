@@ -1,0 +1,33 @@
+<div>
+  <div class="page-header"><h1 class="page-title">Dashboard</h1></div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ overview.totalClients }}</div>
+      <div class="stat-label">Active Clients</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ overview.totalEmployees }}</div>
+      <div class="stat-label">Employees</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ overview.totalSessions }}</div>
+      <div class="stat-label">Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">{{ overview.activeOffers }}</div>
+      <div class="stat-label">Active Offers</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="card">
+      <h3 class="chart-title">Monthly Revenue</h3>
+      <canvas id="revenueChart"></canvas>
+    </div>
+    <div class="card">
+      <h3 class="chart-title">Client Age Groups</h3>
+      <canvas id="ageChart"></canvas>
+    </div>
+  </div>
+</div>

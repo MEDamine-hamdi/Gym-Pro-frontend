@@ -1,0 +1,37 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">{{ isEdit ? 'Edit Session' : 'New Session' }}</h1>
+    <button class="btn btn-secondary" routerLink="/sessions">Back</button>
+  </div>
+  <div class="card" style="max-width:640px">
+    <div class="form-group"><label>Session Name</label><input class="form-control" [(ngModel)]="form.name"/></div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type</label>
+        <select class="form-control" [(ngModel)]="form.sessionType">
+          <option *ngFor="let t of sessionTypes">{{ t }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Coach</label>
+        <select class="form-control" [(ngModel)]="coachId">
+          <option *ngFor="let e of coaches" [value]="e.id">{{ e.firstName }} {{ e.lastName }}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Room</label>
+        <select class="form-control" [(ngModel)]="roomId">
+          <option *ngFor="let r of rooms" [value]="r.id">{{ r.name }}</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Start Time</label><input class="form-control" type="datetime-local" [(ngModel)]="form.startTime"/></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Duration (min)</label><input class="form-control" type="number" [(ngModel)]="form.durationMin"/></div>
+      <div class="form-group"><label>Max Capacity</label><input class="form-control" type="number" [(ngModel)]="form.maxCapacity"/></div>
+    </div>
+    <button class="btn btn-primary" (click)="save()">{{ isEdit ? 'Save Changes' : 'Create Session' }}</button>
+  </div>
+</div>

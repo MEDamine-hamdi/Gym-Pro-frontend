@@ -1,0 +1,17 @@
+<nav class="sidebar">
+  <div class="logo">
+    <span class="logo-text">Gym<span>Pro</span></span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/dashboard" routerLinkActive="active">📊 Dashboard</a></li>
+    <li><a routerLink="/clients" routerLinkActive="active">👥 Clients</a></li>
+    <li><a routerLink="/sessions" routerLinkActive="active">🏋 Sessions</a></li>
+    <li><a routerLink="/booking" routerLinkActive="active">📅 Bookings</a></li>
+    <li *ngIf="isAdmin()"><a routerLink="/employees" routerLinkActive="active">🧑‍💼 Employees</a></li>
+    <li *ngIf="isAdmin()"><a routerLink="/rooms" routerLinkActive="active">🚪 Rooms</a></li>
+    <li *ngIf="isAdmin()"><a routerLink="/offers" routerLinkActive="active">🎟 Offers</a></li>
+  </ul>
+
+  <button class="logout-btn" (click)="logout()">Logout</button>
+</nav>

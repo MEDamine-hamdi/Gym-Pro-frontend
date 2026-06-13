@@ -1,0 +1,33 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">Clients</h1>
+    <button class="btn btn-primary" routerLink="/clients/new">+ New Client</button>
+  </div>
+
+  <input class="search-bar" placeholder="Search clients..."
+         [(ngModel)]="search" style="margin-bottom:20px"/>
+
+  <div class="card" style="padding:0">
+    <table class="table">
+      <thead><tr>
+        <th>Name</th><th>Email</th><th>Phone</th><th>Join Date</th><th>Status</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        <tr *ngFor="let c of filtered()">
+          <td>{{ c.firstName }} {{ c.lastName }}</td>
+          <td>{{ c.email }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.joinDate }}</td>
+          <td><span [class]="c.active ? 'badge badge-active' : 'badge badge-inactive'">{{ c.active ? 'Active' : 'Inactive' }}</span></td>
+          <td>
+            <div class="actions">
+              <button class="btn btn-secondary" [routerLink]="['/clients', c.id, 'edit']">Edit</button>
+              <button class="btn btn-secondary" [routerLink]="['/clients', c.id, 'offers']">Offers</button>
+              <button class="btn btn-danger" (click)="delete(c.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

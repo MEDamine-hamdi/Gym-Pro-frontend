@@ -1,0 +1,18 @@
+<div>
+  <div class="page-header">
+    <h1 class="page-title">{{ isEdit ? 'Edit Room' : 'New Room' }}</h1>
+    <button class="btn btn-secondary" routerLink="/rooms">Back</button>
+  </div>
+  <div class="card" style="max-width:480px">
+    <div class="form-group"><label>Room Name</label><input class="form-control" [(ngModel)]="form.name"/></div>
+    <div class="form-group"><label>Capacity</label><input class="form-control" type="number" [(ngModel)]="form.capacity"/></div>
+    <div class="form-group"><label>Equipment</label><input class="form-control" [(ngModel)]="form.equipment"/></div>
+    <div class="form-group">
+      <label>Status</label>
+      <select class="form-control" [(ngModel)]="form.active">
+        <option [ngValue]="true">Active</option><option [ngValue]="false">Inactive</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" (click)="save()">{{ isEdit ? 'Save Changes' : 'Create Room' }}</button>
+  </div>
+</div>
